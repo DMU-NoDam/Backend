@@ -17,6 +17,7 @@ public class TripInvitationService {
     private final TripInvitationRepository tripInvitationRepository;
 
     // 여행당 하나의 재사용 가능한 링크를 유지한다 (이미 있으면 그대로 반환)
+    // 동시성 : select-then-save, trip_id에 unique 제약이 없어 동시 요청 시 한 여행에 링크가 2개 생길 수 있음 (token unique만 존재)
     public TripInvitation getOrCreateLinkInvitation(Long tripId, Long inviterUserId) {
         return tripInvitationRepository.findByTripId(tripId)
                 .orElseGet(() -> tripInvitationRepository.save(
